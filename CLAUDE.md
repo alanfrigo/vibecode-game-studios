@@ -1,6 +1,6 @@
-# Claude Code Game Studios -- Game Studio Agent Architecture
+# Vibecode Game Studio — Game Studio Agent Architecture
 
-Indie game development managed through 49 coordinated Claude Code subagents.
+Indie game development managed through 49 coordinated specialist agents.
 Each agent owns a specific domain, enforcing separation of concerns and quality.
 
 ## Technology Stack

@@ -1,0 +1,42 @@
+{
+  "ccgs-read-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "^(view_file|read_file)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../tools/harness/ccgs.mjs antigravity-read",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "ccgs-studio": {
+    "PreToolUse": [
+      {
+        "matcher": "^(run_command|write_to_file|write_file|edit_file)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../tools/harness/native-hooks.mjs antigravity PreToolUse",
+            "timeout": 45
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(write_to_file|write_file|edit_file|replace_file_content|multi_replace_file_content)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../tools/harness/native-hooks.mjs antigravity PostToolUse",
+            "timeout": 45
+          }
+        ]
+      }
+    ]
+  }
+}

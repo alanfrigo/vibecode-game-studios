@@ -1,12 +1,32 @@
 # Changelog
 
-What's new in Claude Code Game Studios, written for the people using it.
+What's new in Vibecode Game Studio, written for the people using it.
 
 See [UPGRADING.md](UPGRADING.md) for step-by-step upgrade instructions, and
 [docs/migration-guide-v1.1.md](docs/migration-guide-v1.1.md) if you have an
 existing project on the older config files.
 
 ---
+
+## [Unreleased]
+
+- Project-local profiles for OMP, Pi, Codex, Cursor, OpenCode 2, Kiro, Antigravity
+  and Agent Skills-compatible hosts derive discovery files from the complete
+  canonical skill, specialist and rule catalog.
+- Native hooks route supported events through the existing studio validators.
+  `tools/harness/install.mjs doctor <host>` lists projected files and gaps; see
+  [Harness compatibility](docs/HARNESS-COMPATIBILITY.md) for scope and trust setup.
+- `node tools/harness/install.mjs` starts a guided, project-local installation.
+  The canonical `next-step` skill installs with the same generator as the rest
+  of the catalog.
+- A portable bounded reader is available for design documents when a host
+  cannot enforce range-aware reads.
+- Pi specialists can create one new artifact per task after interactive
+  approval of its exact path. Read-only delegation remains the default.
+- Adopted the Vibecode Game Studio name and redirected project links to this
+  fork. Original MIT attribution and historical links remain.
+
+## Upstream release history
 
 ## [1.3.0] — 2026-11-09
 

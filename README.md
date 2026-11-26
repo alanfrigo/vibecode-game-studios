@@ -1,7 +1,7 @@
 <p align="center">
-  <h1 align="center">Claude Code Game Studios</h1>
+  <h1 align="center">Vibecode Game Studio</h1>
   <p align="center">
-    Describe a game. Claude Code asks a few questions, writes a one-page brief,
+    Describe a game. Your coding agent asks a few questions, writes a one-page brief,
     and builds a playable browser game from it.
     <br />
     Then you change it, grow it and finish it, one step at a time.
@@ -10,20 +10,22 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
-  <a href="https://code.claude.com/docs"><img src="https://img.shields.io/badge/built%20for-Claude%20Code-f5f5f5?logo=anthropic" alt="Built for Claude Code"></a>
-  <a href="https://www.buymeacoffee.com/donchitos3"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20this%20project-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
-  <a href="https://github.com/sponsors/Donchitos"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Support%20this%20project-ea4aaa?logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
+  <a href="docs/HARNESS-COMPATIBILITY.md">Supported coding harnesses</a>
 </p>
 
 ---
 
 ## Make me a game
 
-Open Claude Code in a copy of this repository and say what you want:
+Open your coding harness in an [installed copy](#getting-started) of this
+repository and say what you want:
 
 ```
 /prototype a fishing game where the rare fish only bite at dusk
 ```
+
+Use `$prototype` in Codex, or select the `prototype` skill in other
+Agent Skills-compatible clients.
 
 1. **A few questions.** One round, picked from the genre: the choices that
    shape the game, how it should feel, how it looks, how hard it is, the goal.
@@ -63,7 +65,7 @@ Then it is yours to play. After that:
 Already have a browser game? `/prototype --from <path>` brings a copy in as it
 is, so it can be changed and grown the same way.
 
-## What it has been shown to do
+## What the upstream project demonstrated
 
 - **The first build.** In a blind comparison on three game ideas, the brief
   made from its questions was picked over a hand-written brief all three
@@ -96,7 +98,6 @@ clutter, not evidence.
 - [Customization](#customization)
 - [Platform Support](#platform-support)
 - [Community](#community)
-- [Supporting This Project](#supporting-this-project)
 - [License](#license)
 
 ---
@@ -106,11 +107,11 @@ clutter, not evidence.
 ### Prerequisites
 
 - [Git](https://git-scm.com/)
-- [Claude Code](https://code.claude.com/docs/en/setup) — the native installer is recommended (`npm install -g @anthropic-ai/claude-code` also works, on Node.js 22+)
+- A coding harness: Claude Code, OMP, Pi, Codex, Cursor, OpenCode, Kiro, Antigravity, or a compatible Agent Skills client
 - [Python 3](https://www.python.org/) — reads `project.yaml` for every skill and hook; without it every setting silently falls back to its default
 - Bash — runs every hook; built into macOS and Linux, and on Windows it comes with [Git for Windows](https://git-scm.com/downloads/win). Without it on Windows the hooks skip themselves, and session start says their checks are off
 - **Chrome, Edge or Chromium** — `/prototype` plays and screenshots each game in it; without one, those checks say they were not assessed
-- **Recommended**: [Node.js](https://nodejs.org/) (to grow a game into a web project, for a 3D game's three.js, and for the web engine's build and tests) and [jq](https://jqlang.github.io/jq/) (for hook validation)
+- [Node.js](https://nodejs.org/) 22.18+ for the installer, host adapters and web projects; [jq](https://jqlang.github.io/jq/) is recommended for hook validation
 
 Hooks fail gracefully if optional tools are missing — you just lose validation — with one deliberate exception: a commit that stages data JSON is blocked when there is no Python to validate it.
 
@@ -118,17 +119,20 @@ Hooks fail gracefully if optional tools are missing — you just lose validation
 
 1. **Clone or use as template**:
    ```bash
-   git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git my-game
+   git clone https://github.com/alanfrigo/vibecode-game-studios.git my-game
    cd my-game
    ```
 
-2. **Open Claude Code in the project's root folder** (the one holding
-   `CLAUDE.md` and `project.yaml`) and start a session:
-   ```bash
-   claude
+2. **From the project root, run the guided installer** and choose your harness:
+   ```sh
+   node tools/harness/install.mjs
    ```
-   Starting it in a subfolder such as `src/` skips the project's hooks, deny
-   rules and ask-first permission mode.
+   The wizard previews the project-local changes before you approve. Claude
+   Code uses the checked-in setup; choosing it makes no changes.
+
+   Open or restart your harness from the project root (the folder with
+   `project.yaml`). Starting in a subfolder can prevent project hooks and
+   rules from loading.
 
 3. **Type `/prototype` and your idea**, or **run `/start`**, which asks where
    you are (make me a game, an idea or none yet, clear design, existing work)
@@ -139,6 +143,18 @@ Hooks fail gracefully if optional tools are missing — you just lose validation
    - `/brainstorm` — explore game ideas from scratch
    - `/setup-engine godot 4.7` — configure an engine if you already know you want one
    - `/project-stage-detect` — analyze an existing project
+
+### Supported harnesses
+
+Profiles for Claude Code, OMP, Pi, Codex, Cursor, OpenCode 2, Kiro and
+Antigravity use the same canonical studio catalog. If your host supports
+Agent Skills but doesn't have a named profile, choose `portable` for skill
+discovery and a specialist roster.
+
+Open `/start` or `/prototype` to begin; Codex uses `$start` or `$prototype`.
+See [Harness compatibility](docs/HARNESS-COMPATIBILITY.md) for setup, trust,
+command differences and which gates a host can enforce. The wizard does not
+configure host permissions, download packages or sign you in.
 
 ## Engines
 
@@ -248,7 +264,7 @@ studio-tests/                       # QA for the skills and agents themselves �
 
 ### Testing your customizations
 
-Claude Code Game Studios is a template you are meant to edit. `studio-tests/` is how
+Vibecode Game Studio is a template you are meant to edit. `studio-tests/` is how
 you check that an edited or newly written skill still holds up — a catalog of all
 75 skills and 49 agents, per-category quality rubrics, behavioral specs, and
 templates for writing specs of your own.
@@ -498,30 +514,13 @@ Primary development on **Windows 10** with Git Bash. The hooks and scripts are a
 
 ## Community
 
-- **Discussions** — [GitHub Discussions](https://github.com/Donchitos/Claude-Code-Game-Studios/discussions) for questions, ideas, and showcasing what you've built
-- **Issues** — [Bug reports and feature requests](https://github.com/Donchitos/Claude-Code-Game-Studios/issues)
-
----
-
-## Supporting This Project
-
-Claude Code Game Studios is free and open source. If it saves you time or helps you ship your game, consider supporting continued development:
-
-<p>
-  <a href="https://www.buymeacoffee.com/donchitos3"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me a Coffee"></a>
-  &nbsp;
-  <a href="https://github.com/sponsors/Donchitos"><img src="https://img.shields.io/badge/GitHub%20Sponsors-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
-</p>
-
-- **[Buy Me a Coffee](https://www.buymeacoffee.com/donchitos3)** — one-time support
-- **[GitHub Sponsors](https://github.com/sponsors/Donchitos)** — recurring support through GitHub
-
-Sponsorships help fund time spent maintaining skills, adding new agents, keeping up with Claude Code and engine API changes, and responding to community issues.
-
----
-
-*Built for Claude Code. Maintained and extended — contributions welcome via [GitHub Discussions](https://github.com/Donchitos/Claude-Code-Game-Studios/discussions).*
+- **Discussions** — [GitHub Discussions](https://github.com/alanfrigo/vibecode-game-studios/discussions) for questions, ideas, and showcasing what you've built
+- **Issues** — [Bug reports and feature requests](https://github.com/alanfrigo/vibecode-game-studios/issues)
 
 ## License
 
 MIT License. See [LICENSE](LICENSE) for details.
+
+Vibecode Game Studio is a fork of
+[Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios)
+by Donchitos.

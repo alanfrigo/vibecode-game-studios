@@ -77,7 +77,7 @@ defaults below.
 ## The block
 
 ```
-=== CCGS Resolved Config ===
+=== Vibecode Game Studio Resolved Config ===
 review_mode: lean (production/review-mode.txt)
 automation: guided (project.local.yaml)
 workflow: standard (project.yaml)
@@ -93,7 +93,7 @@ system_overrides: combat=full inventory=minimal
 notes: none
 Values above are fully resolved (local -> yaml -> legacy -> default). Use as-is.
 An inline --review flag, if passed, overrides review_mode.
-=== end CCGS config ===
+=== end Vibecode Game Studio config ===
 ```
 
 Every knob line ends with its **provenance** in parentheses. That is what makes a

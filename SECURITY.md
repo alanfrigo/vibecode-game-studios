@@ -1,32 +1,21 @@
 # Security Policy
 
-## Supported Versions
-
-Security fixes go to the newest 1.3.x release only. Forks and
-older releases are not supported.
-
 ## Reporting a Vulnerability
 
-**Do not report security vulnerabilities through public GitHub issues.**
+**Do not share vulnerability details in public issues, pull requests, or discussions.**
 
-Use GitHub's private vulnerability reporting instead:
-
-**[Report a vulnerability →](https://github.com/Donchitos/Claude-Code-Game-Studios/security/advisories/new)**
+Submit the report through
+**[Vibecode Game Studio's private GitHub reporting page](https://github.com/alanfrigo/vibecode-game-studios/security/advisories/new)**.
 
 Include as much detail as possible:
-- Description of the vulnerability and what it affects
+- Affected version and a description of the vulnerability
 - Steps to reproduce
-- Potential impact and attack scenarios
+- Potential impact
 - Any suggested mitigations
-
-**What to expect:**
-- Acknowledgment within **48 hours**
-- Status update within **7 days**
-- Resolution within **90 days** for confirmed vulnerabilities
 
 ## What Is In Scope
 
-CCGS is a **local development tool** — it installs shell hooks and coordinates
+Vibecode Game Studio is a **local development tool** — it installs shell hooks and coordinates
 AI agents that run directly on your machine. Security issues are primarily about
 contributed code that executes in users' environments without their awareness.
 
@@ -67,14 +56,5 @@ When contributing hooks, skills, or agents:
 
 ## Disclosure Policy
 
-We follow a **90-day coordinated disclosure** timeline:
-
-1. You submit the vulnerability privately
-2. We acknowledge within 48 hours
-3. We confirm and assess severity within 7 days
-4. We develop and test a fix
-5. We notify you before any public disclosure
-6. Public disclosure happens after the fix ships, or at 90 days — whichever
-   comes first
-
-We credit reporters in release notes unless you prefer to remain anonymous.
+Keep vulnerability details in the private report and coordinate any public
+disclosure there.

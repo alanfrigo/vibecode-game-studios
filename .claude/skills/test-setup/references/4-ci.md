@@ -229,7 +229,7 @@ jobs:
 `npm test` exits non-zero when either half fails, so the job fails with it.
 GitHub's `ubuntu-latest` image has Google Chrome on the `PATH`, which is what
 `page-shot.sh --which` finds there; `.claude/` must be in the repository, as it
-is in every Claude Code Game Studios project. `test-results/` holds Playwright's traces and
+is in every Vibecode Game Studio project. `test-results/` holds Playwright's traces and
 screenshots of a failing test, and is empty when every test passed.
 
 ---

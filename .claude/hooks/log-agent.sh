@@ -51,7 +51,7 @@ fi
 INPUT=$(cat)
 
 # Claude Code's own internal agents (prompt suggestions, /btw side questions)
-# report agent_type as an empty string -- not a CCGS spawn. log-agent-stop.sh
+# report agent_type as an empty string -- not a studio spawn. log-agent-stop.sh
 # skips them; so does this hook, or one would be logged as "unknown" and
 # counted in session-stop.sh's spawn tally. A MISSING agent_type still logs.
 if printf '%s' "$INPUT" | grep -qE '"agent_type"[[:space:]]*:[[:space:]]*""'; then

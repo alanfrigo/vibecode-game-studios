@@ -24,6 +24,9 @@ production/session-state/
 # repository.
 .claude/worktrees/
 
+# Local ownership records for files created by the studio harness installer.
+/.ccgs-harness/
+
 
 # === Local sandboxes and scratch work ===
 examples/

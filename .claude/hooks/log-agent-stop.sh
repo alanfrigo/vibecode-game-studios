@@ -52,7 +52,7 @@ INPUT=$(cat)
 
 # SubagentStop also fires when Claude Code's own internal agents finish (prompt
 # suggestions, /btw side questions). Those arrive with agent_type set to an
-# empty string -- not a CCGS spawn, and each one was logged as "unknown". A
+# empty string -- not a studio spawn, and each one was logged as "unknown". A
 # MISSING agent_type is different and still logs as "unknown" below.
 if printf '%s' "$INPUT" | grep -qE '"agent_type"[[:space:]]*:[[:space:]]*""'; then
     exit 0

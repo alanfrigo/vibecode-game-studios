@@ -1,4 +1,4 @@
-# CCGS project configuration — single source of truth for project settings.
+# Vibecode Game Studio project configuration — single source of truth for project settings.
 # See .claude/docs/effects-map.md for full schema.
 
 schema_version: 1

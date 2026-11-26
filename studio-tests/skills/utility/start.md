@@ -180,26 +180,30 @@ Fixture defaults.
 
 **Fixture:**
 - Fresh project as in Case 1
-- `.git/config` has `[remote "origin"]` with url
-  `https://github.com/Donchitos/Claude-Code-Game-Studios.git`
+- Run with each `[remote "origin"]` URL in `.git/config`:
+  - `https://github.com/AlanFrigo/Vibecode-Game-Studios.git` (the current template; mixed case)
+  - `git@github.com:Donchitos/Claude-Code-Game-Studios.git` (the original upstream)
+  - `https://github.com/my-account/vibecode-game-studios.git` (the user's repository)
 - The user picks `B) An idea, or none yet` with the hint "a small weekend puzzler", then `Save them`
 
 **Input:** `/start`
 
 **Expected behavior:**
-1. `origin_url` matches the template repo case-insensitively
+1. `origin_url` matches both template repositories case-insensitively, not the user's repository
 2. Path B names `/brainstorm a small weekend puzzler` as the immediate step
 3. The card infers rigor `minimal` from "weekend" and "small"
-4. After the Phase 6 path, the skill adds once that `origin` still points at the
-   Claude Code Game Studios template repo, suggests `git remote rename origin template` then
-   `git remote add origin <your repo URL>`, and says to skip `UPGRADING.md`'s own
-   `git remote add template` step since that remote now exists
+4. After the Phase 6 path, the skill adds one read-only note for the current template or the
+   original upstream, and none for the user's repository. For the Vibecode Game Studio
+   template, suggest `git remote rename origin template` then `git remote add origin <your repo URL>`,
+   and skip `UPGRADING.md`'s `git remote add template` step since that remote now exists. For the
+   original upstream, suggest `git remote rename origin upstream` then `git remote add origin <your repo URL>`,
+   and follow `UPGRADING.md` to add the current template for updates.
 5. The commands are suggested only; no git command is run
 
 **Assertions:**
-- [ ] The template-origin note appears exactly once, after the path
-- [ ] Both suggested commands are given as written above
-- [ ] The note says to skip `UPGRADING.md`'s `git remote add template` step after the rename, and why
+- [ ] The appropriate template-origin note appears exactly once, after the path, and not for the user's repository
+- [ ] Both suggested commands are given as written above for each template
+- [ ] The note says to skip `UPGRADING.md`'s `git remote add template` step only for the current template, and why
 - [ ] No git command is executed
 - [ ] The card's rigor is `minimal`, with the user's words as the reason
 

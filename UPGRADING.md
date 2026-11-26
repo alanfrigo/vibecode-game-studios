@@ -1,4 +1,4 @@
-# Upgrading Claude Code Game Studios
+# Upgrading Vibecode Game Studio
 
 This guide covers upgrading your existing game project repo from one version
 of the template to the next.
@@ -38,15 +38,30 @@ of the template to the next.
 There are four ways to pull in template updates. Choose based on how your
 repo is set up.
 
+For strategies A, A2, and B, run `git remote -v` to check where your `template`
+remote points. If you do not have a `template` remote, add this fork:
+
+```bash
+git remote add template https://github.com/alanfrigo/vibecode-game-studios.git
+```
+
+If `template` already points to this fork, leave it as is. If it points to the
+original Claude Code Game Studios repository, change it manually **only if you
+choose to migrate to Vibecode Game Studio**:
+
+```bash
+git remote set-url template https://github.com/alanfrigo/vibecode-game-studios.git
+```
+
+If you want to keep receiving upstream updates instead, leave the remote
+unchanged and follow the upstream upgrade guide. Neither command changes `origin`.
+
 ### Strategy A — Git Remote Merge (recommended)
 
 Best when: you cloned the template and have your own commits on top of it —
 your repo shares history with the template.
 
 ```bash
-# Add the template as a remote (one-time setup; skip this if `git remote -v` already lists template)
-git remote add template https://github.com/Donchitos/Claude-Code-Game-Studios.git
-
 # Fetch the new version and its release tag
 git fetch --tags template main
 
@@ -85,8 +100,6 @@ Best when: your repo has no common history with the template but you do use git.
 > step below rather than skipping it.
 
 ```bash
-# One-time setup; skip it if `git remote -v` already lists template
-git remote add template https://github.com/Donchitos/Claude-Code-Game-Studios.git
 git fetch template main
 
 # Take the framework-owned paths wholesale from the new version.
@@ -150,8 +163,6 @@ Best when: you only want one specific feature (e.g., just the new skill, not
 the full update).
 
 ```bash
-# One-time setup; skip it if `git remote -v` already lists template
-git remote add template https://github.com/Donchitos/Claude-Code-Game-Studios.git
 git fetch template main
 
 # Cherry-pick the specific commit(s) you want
@@ -166,7 +177,7 @@ Commit SHAs for each version are listed in the version sections below.
 
 Best when: you didn't use git to set up the template (just downloaded a zip).
 
-1. Download or clone the new version alongside your repo.
+1. Download or clone the new version from [Vibecode Game Studio](https://github.com/alanfrigo/vibecode-game-studios) alongside your repo.
 2. Copy the files listed under **"Safe to overwrite"** directly — except any
    file the list marks as yours, such as `.claude/docs/technical-preferences.md`.
 3. For files under **"Merge carefully"**, open both versions side-by-side

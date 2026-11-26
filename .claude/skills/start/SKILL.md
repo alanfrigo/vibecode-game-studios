@@ -57,7 +57,7 @@ the user's answer in Phase 2.
 | `concept` | `design/gdd/game-concept.md` or `design/game-brief.md` exists |
 | `gdd_files`, `adr` | Design documents and architecture decisions on disk (they set the stage in Phase 4) |
 | `prototype`, `sprint`, `milestone`, `story` | Other existing work |
-| `origin_url` | Contains `donchitos/claude-code-game-studios`, matched case-insensitively: the clone still points at the template repo, so a push or pull request would go there. A fork under another owner is the user's own |
+| `origin_url` | If it names the GitHub repository `alanfrigo/vibecode-game-studios` or the original upstream `donchitos/claude-code-game-studios`, matched case-insensitively, `origin` is still pointed at a read-only template. Match the exact owner and repository, allowing an optional `.git` suffix; do not flag the user's own repository |
 | `stage` | The stage already recorded, if any |
 
 Ignore `phase_inferred`: it guesses from file counts, and a project with code but no design
@@ -296,11 +296,16 @@ At `standard` and `full`, steps 1 to 3, then `/design-system retrofit [path]`,
 Present `minimal` as the documented floor, not a lesser mode, and name its trade once: no GDDs, so
 design problems show up in code.
 
-If `origin_url` pointed at the template repo, add: "Your clone's `origin` still points at the
-Claude Code Game Studios template repo, so a push or pull request would go there. When you're ready, run
-`git remote rename origin template`, then `git remote add origin <your repo URL>`. `UPGRADING.md`
-pulls updates from `template`; skip its own `git remote add template` step, since that remote now
-exists." Suggest it; do not run it.
+If `origin_url` points at the Vibecode Game Studio template, add: "Your clone's `origin` still
+points at the Vibecode Game Studio template. Fetch from it, but don't push or open pull requests
+against it. When you're ready, run `git remote rename origin template`, then
+`git remote add origin <your repo URL>`. Skip `UPGRADING.md`'s `git remote add template` step,
+since that remote now exists."
+
+If `origin_url` points at the original upstream instead, give the same read-only warning, but
+suggest `git remote rename origin upstream`, then `git remote add origin <your repo URL>`. Follow
+`UPGRADING.md` to add the Vibecode Game Studio fork as `template` for updates. Suggest remote
+changes; do not run them.
 
 Ask: "Would you like to start with [first step]?" Options: `Yes, start with [first step]` /
 `Something else first`. Either answer leads to Phase 7, never to running the step.
